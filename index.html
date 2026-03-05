@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: The Language of the Web</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+        body {
+            background: linear-gradient(180deg, #020c1b 0%, #0a2342 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        .hero-section {
+            padding: 80px 0;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+        }
+        .interactive-section {
+            background: #fff;
+            border-left: 5px solid #2a18cf;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            min-height: 80px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .footer {
+            color: rgba(255,255,255,0.8);
+            padding: 40px 0;
+        }
+        .card-content {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Understanding JavaScript</h1>
+            <p class="lead">The world's most popular coding language.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="glass-card p-5 text-center">
+                    <h2 class="mb-4">The Origin</h2>
+                    <p>JavaScript was created in <strong>1995</strong> by <strong>Brendan Eich</strong> while he was working at Netscape. Famously, the first version was written in just <strong>10 days</strong> Originally named <em>ECMA</em>, then <em>LiveScript</em>, it was eventually renamed to <strong>JavaScript</strong> to capitalize on the popularity of Java at the time.</p>
+                    <hr>
+                    <p>Today, it is the engine that makes the modern web interactive, dynamic, and engaging.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="glass-card p-4">
+                    <div class="card-content">
+                        <h4 class="text-primary">1. window.alert()</h4>
+                        <p>The simplest way to catch a user's attention with a popup box.</p>
+                        <div class="interactive-section">Ready to trigger an alert box?</div>
+                    </div>
+                    <button class="btn btn-outline-primary w-100" onclick="runAlert()">Test Alert</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="glass-card p-4">
+                    <div class="card-content">
+                        <h4 class="text-success">2. innerHTML</h4>
+                        <p>Changes the content inside an HTML element dynamically.</p>
+                        <div id="demo-text" class="interactive-section">Original Text</div>
+                    </div>
+                    <button class="btn btn-outline-success w-100" onclick="runInnerHTML()">Change Content</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="glass-card p-4">
+                    <div class="card-content">
+                        <h4 class="text-dark">3. console.log()</h4>
+                        <p>Used by developers to "print" data to the browser console for debugging.</p>
+                        <div class="interactive-section">Logs technical data behind the scenes.</div>
+                    </div>
+                    <button class="btn btn-outline-dark w-100" onclick="runConsole()">Log Timestamp</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="glass-card p-4">
+                    <div class="card-content">
+                        <h4 class="text-danger">4. document.write()</h4>
+                        <p>Writes directly into the HTML document stream. WARNING! Use with caution!</p>
+                        <div class="interactive-section">This action is irreversible without a refresh!</div>
+                    </div>
+                    <button class="btn btn-outline-danger w-100" onclick="runDocWrite()">Overwrite Page</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2026 Computer Education</p>
+        </div>
+    </footer>
+
+    <script>
+        function runAlert() {
+            window.alert("JavaScript can: Alert Users!");
+        }
+
+        function runInnerHTML() {
+            document.getElementById("demo-text").innerHTML = "<strong>Done!</strong> JavaScript has modified this HTML element through inner.html";
+        }
+
+        function runConsole() {
+            const time = new Date().toLocaleTimeString();
+            console.log("System Check: User clicked the button at " + time);
+            alert("Check the Console (Press F12) to see the status");
+        }
+
+        function runDocWrite() {
+            const confirmAction = confirm("Warning: document.write() will clear the entire page! Proceed?");
+            if (confirmAction) {
+                document.write("<html><body style='background:#0a2342;color:white;text-align:center;padding-top:100px;font-family:sans-serif;'><h1>Page Overwritten!</h1><p>This demonstrates how document.write() works </p><button style='padding:10px 20px;' onclick='location.reload()'>Go Back</button></body></html>");
+            }
+        }
+    </script>
+
+</body>
+</html>
